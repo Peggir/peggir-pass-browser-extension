@@ -1,0 +1,22 @@
+/**
+ * Makes the body the popup in Storybook, with room around it. `contain` keeps
+ * fixed elements, such as dialogs and their backdrop, inside the popup.
+ */
+html {
+    width: auto;
+    height: auto;
+    padding: 24px;
+    overflow: auto;
+    background: var(--muted);
+}
+
+body {
+    position: relative;
+    contain: layout;
+    background: var(--background);
+    outline: 1px solid var(--border);
+}
+
+#storybook-root {
+    height: 100%;
+}

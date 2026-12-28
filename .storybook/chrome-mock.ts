@@ -1,0 +1,38 @@
+let keyPrefix = "chrome-mock:";
+
+/**
+ * Gives every story its own storage, so stories never share data.
+ */
+export const setStorageScope = (storyId: string): void => {
+    keyPrefix = `chrome-mock:${storyId}:`;
+};
+
+/**
+ * Minimal replacement for `chrome.storage.local`, which does not exist outside
+ * the extension. Uses `localStorage`, so data survives a page reload.
+ */
+const local = {
+    get: async (key: string): Promise<Record<string, unknown>> => {
+        const value = localStorage.getItem(keyPrefix + key);
+
+        return value === null
+            ? {}
+            : {[key]: JSON.parse(value) as unknown};
+    },
+    set: async (items: Record<string, unknown>): Promise<void> => {
+        Object.entries(items).forEach(([key, value]) => {
+            localStorage.setItem(keyPrefix + key, JSON.stringify(value));
+        });
+    },
+};
+
+/**
+ * Chrome defines `window.chrome` itself, so extend it instead of replacing it.
+ */
+Object.defineProperty(globalThis, "chrome", {
+    configurable: true,
+    value: {
+        ...globalThis.chrome,
+        storage: {local},
+    },
+});

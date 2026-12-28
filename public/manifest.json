@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Peggir Pass - Local Password Manager for Developers",
+  "short_name": "Peggir Pass",
+  "description": "Store test credentials locally, organize them by project, and autofill login forms. Free and open-source password manager for developers.",
+  "version": "__APP_VERSION__",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "action": {
+    "default_title": "Peggir Pass",
+    "default_popup": "index.html"
+  },
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
