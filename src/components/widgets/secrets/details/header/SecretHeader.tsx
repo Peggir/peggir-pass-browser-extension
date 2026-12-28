@@ -4,6 +4,7 @@ import {Button} from "@ui/button";
 import {EditIcon} from "lucide-react";
 import {FormattedMessage} from "react-intl";
 import ProjectItemAvatar from "@components/widgets/secrets/details/header/ProjectItemAvatar";
+import {useEditor} from "@lib/useEditor";
 
 type Props = {
     project: Project,
@@ -11,6 +12,8 @@ type Props = {
 };
 
 const SecretHeader = ({project, item}: Props) => {
+    const {showEditItem} = useEditor();
+
     return (
         <header className={"flex w-full items-center gap-3"}>
             <ProjectItemAvatar
@@ -25,6 +28,7 @@ const SecretHeader = ({project, item}: Props) => {
 
             <Button
                 variant={"secondary"}
+                onClick={() => showEditItem(item.id)}
             >
                 <EditIcon/>
                 <FormattedMessage id={"edit"}/>

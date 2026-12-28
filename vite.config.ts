@@ -30,4 +30,12 @@ export default defineConfig({
             },
         },
     },
+    resolve: {
+        alias: [
+            {
+                find: /^crypto$/,
+                replacement: resolve(import.meta.dirname, "src/lib/nodeCrypto.ts"),
+            },
+        ],
+    },
 });

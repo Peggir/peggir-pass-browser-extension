@@ -1,19 +1,33 @@
 import {createContext, type ReactNode, useCallback, useContext, useState} from "react";
+import EditItemModal from "@components/widgets/edit/item/EditItemModal";
 import EditProjectModal from "@components/widgets/edit/project/EditProjectModal";
 
-export type EditItemState = {
+type EditState = {
     show: boolean,
     id: string | null,
 };
 
-export type EditModalProps = EditItemState & {
+type EditItemState = EditState & {
+    projectId: string | null,
+};
+
+type WithSetShow = {
     setShow: (show: boolean) => void,
 };
 
-type ModalFn = (id: string | null) => void;
+export type EditProjectModalProps = EditState & WithSetShow & {
+    onSaved?: (projectId: string) => void,
+};
+
+export type EditItemModalProps = EditItemState & WithSetShow;
+
+type ShowEditProjectFn = (id: string | null) => void;
+
+type ShowEditItemFn = (id: string | null, projectId?: string) => void;
 
 type EditorContextValue = {
-    showEditProject: ModalFn,
+    showEditProject: ShowEditProjectFn,
+    showEditItem: ShowEditItemFn,
 };
 
 const EditorContext = createContext<EditorContextValue | null>(null);
@@ -22,7 +36,7 @@ export function useEditor(): EditorContextValue {
     const context = useContext(EditorContext);
 
     if (!context) {
-        throw new Error("useEditor must be used within AppDataProvider");
+        throw new Error("useEditor must be used within EditorProvider");
     }
 
     return context;
@@ -33,27 +47,44 @@ type Props = {
 };
 
 export const EditorProvider = ({children}: Props) => {
-    const [editProjectModalConfig, setEditProjectModalConfig] = useState<EditItemState>({show: false, id: null,});
-    const showEditProject: ModalFn = useCallback(
-        (id: string | null) => setEditProjectModalConfig({show: true, id}),
-        [setEditProjectModalConfig],
+    const [editProjectModalConfig, setEditProjectModalConfig] = useState<EditState>({show: false, id: null});
+    const [editItemModalConfig, setEditItemModalConfig] = useState<EditItemState>({
+        show: false,
+        id: null,
+        projectId: null,
+    });
+    const showEditProject: ShowEditProjectFn = useCallback(
+        (id) => setEditProjectModalConfig({show: true, id}),
+        [],
     );
-    // Edit item
+    const showEditItem: ShowEditItemFn = useCallback(
+        (id, projectId) => setEditItemModalConfig({
+            show: true,
+            id,
+            projectId: projectId ?? null,
+        }),
+        [],
+    );
     // Delete project
     // Delete item
-
 
     return (
         <EditorContext.Provider
             value={{
                 showEditProject,
+                showEditItem,
             }}
         >
             {children}
 
             <EditProjectModal
                 {...editProjectModalConfig}
-                setShow={(show: boolean) => setEditProjectModalConfig(prev => ({...prev, show,}))}
+                setShow={(show: boolean) => setEditProjectModalConfig(prev => ({...prev, show}))}
+            />
+
+            <EditItemModal
+                {...editItemModalConfig}
+                setShow={(show: boolean) => setEditItemModalConfig(prev => ({...prev, show}))}
             />
         </EditorContext.Provider>
     );

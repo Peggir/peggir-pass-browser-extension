@@ -1,17 +1,25 @@
-import {Link} from "react-router";
 import {FormattedMessage} from "react-intl";
+import type {Project} from "@data/project";
+import {useEditor} from "@lib/useEditor";
+import {Button} from "@ui/button";
+import {PlusIcon} from "lucide-react";
 
+type Props = {
+    project: Project,
+};
 
-const ProjectItemsEmptyState = () => {
-    // todo - should be button
+const ProjectItemsEmptyState = ({project}: Props) => {
+    const {showEditItem} = useEditor();
+
     return (
-        <Link
-            className={"transition-colors text-muted-foreground hover:text-foreground text-xs ml-4"}
-            to={"#"}
+        <Button
+            variant={"ghost"}
+            size={"sm"}
+            onClick={() => showEditItem(null, project.id)}
         >
-            {"+ "}
+            <PlusIcon data-icon="inline-start"/>
             <FormattedMessage id={"new-item"}/>
-        </Link>
+        </Button>
     );
 };
 

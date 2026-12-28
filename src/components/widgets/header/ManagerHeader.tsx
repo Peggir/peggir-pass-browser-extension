@@ -26,13 +26,13 @@ import {useTheme} from "@lib/useTheme";
 import {useAppData} from "@lib/useAppData";
 import {ButtonGroup} from "@ui/button-group";
 import {useEditor} from "@lib/useEditor";
+import {FormattedMessage} from "react-intl";
 
 const ManagerHeader = () => {
     const {isDark, toggleTheme} = useTheme();
-    const {showEditProject} = useEditor();
+    const {showEditItem, showEditProject} = useEditor();
     const {searchQuery, setSearchQuery} = useAppData();
     const navigate = useNavigate();
-    // const [error, setError] = useState('');
     const fileRef = useRef<HTMLInputElement>(null);
     const importFile = async (file?: File) => {
         if (!file) return;
@@ -60,6 +60,8 @@ const ManagerHeader = () => {
         // }
     };
 
+    // TODO - Cleanup this file
+
     return (
         <header className="border-b p-4 flex flex-row items-center justify-start gap-4">
             <div
@@ -82,29 +84,14 @@ const ManagerHeader = () => {
                 {/*    todo - clear button */}
             </InputGroup>
 
-            {/*<div className={"flex flex-row items-center justify-start gap-2"}>*/}
             <ButtonGroup>
-                {/*<Button*/}
-                {/*    variant="default"*/}
-                {/*    className="new-item-button"*/}
-                {/*    onClick={() => {*/}
-                {/*        // setItemId(null);*/}
-                {/*        // setPanel('item');*/}
-                {/*    }}*/}
-                {/*>*/}
-                {/*    <Plus size={17}/>*/}
-                {/*    New item*/}
-                {/*</Button>*/}
                 <ButtonGroup>
                     <Button
                         variant="default"
-                        onClick={() => {
-                            // setItemId(null);
-                            // setPanel('item');
-                        }}
+                        onClick={() => showEditItem(null)}
                     >
                         <Plus size={17}/>
-                        New item
+                        <FormattedMessage id={"new-item"}/>
                     </Button>
                     <DropdownMenu>
                         <DropdownMenuTrigger
@@ -123,49 +110,49 @@ const ManagerHeader = () => {
                 </ButtonGroup>
 
                 <ButtonGroup>
-                <DropdownMenu>
-                    <DropdownMenuTrigger
-                        render={<Button variant="outline" size="icon"/>}
-                        aria-label="About, help and settings"
-                    >
-                        <CircleHelp size={19}/>
-                    </DropdownMenuTrigger>
-
-                    <DropdownMenuContent align="end">
-                        <DropdownMenuItem
-                            onClick={() => navigate('/about')}
+                    <DropdownMenu>
+                        <DropdownMenuTrigger
+                            render={<Button variant="outline" size="icon"/>}
+                            aria-label="About, help and settings"
                         >
-                            <CircleHelp size={16}/>
-                            About & help
-                        </DropdownMenuItem>
+                            <CircleHelp size={19}/>
+                        </DropdownMenuTrigger>
 
-                        <DropdownMenuItem
-                            onClick={() => {
-                                // if (data !== null)
-                                // exportData(data);
-                            }}
-                        >
-                            <Download size={16}/>
-                            Export JSON
-                        </DropdownMenuItem>
+                        <DropdownMenuContent align="end">
+                            <DropdownMenuItem
+                                onClick={() => navigate('/about')}
+                            >
+                                <CircleHelp size={16}/>
+                                About & help
+                            </DropdownMenuItem>
 
-                        <DropdownMenuItem
-                            onClick={() => fileRef.current?.click()}
-                        >
-                            <Upload size={16}/>
-                            Import JSON
-                        </DropdownMenuItem>
+                            <DropdownMenuItem
+                                onClick={() => {
+                                    // if (data !== null)
+                                    // exportData(data);
+                                }}
+                            >
+                                <Download size={16}/>
+                                Export JSON
+                            </DropdownMenuItem>
 
-                        <DropdownMenuSeparator/>
+                            <DropdownMenuItem
+                                onClick={() => fileRef.current?.click()}
+                            >
+                                <Upload size={16}/>
+                                Import JSON
+                            </DropdownMenuItem>
 
-                        <DropdownMenuItem onClick={toggleTheme}>
-                            {isDark
-                                ? <Sun size={16}/>
-                                : <Moon size={16}/>}
-                            {isDark ? 'Light mode' : 'Dark mode'}
-                        </DropdownMenuItem>
-                    </DropdownMenuContent>
-                </DropdownMenu>
+                            <DropdownMenuSeparator/>
+
+                            <DropdownMenuItem onClick={toggleTheme}>
+                                {isDark
+                                    ? <Sun size={16}/>
+                                    : <Moon size={16}/>}
+                                {isDark ? 'Light mode' : 'Dark mode'}
+                            </DropdownMenuItem>
+                        </DropdownMenuContent>
+                    </DropdownMenu>
                 </ButtonGroup>
             </ButtonGroup>
 

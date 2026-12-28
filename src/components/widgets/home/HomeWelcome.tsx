@@ -6,7 +6,7 @@ import {FormattedMessage} from "react-intl";
 
 
 const HomeWelcome = () => {
-    const {showEditProject} = useEditor();
+    const {showEditProject, showEditItem} = useEditor();
     return (
         <Empty>
             <EmptyHeader>
@@ -29,7 +29,10 @@ const HomeWelcome = () => {
                     <FormattedMessage id={"create-project"}/>
                 </Button>
 
-                <Button variant="outline">
+                <Button
+                    variant="outline"
+                    onClick={() => showEditItem(null)}
+                >
                     <KeyRound data-icon="inline-start"/>
                     <FormattedMessage id={"new-item"}/>
                 </Button>

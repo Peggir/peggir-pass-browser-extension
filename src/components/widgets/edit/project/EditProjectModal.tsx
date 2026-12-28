@@ -1,11 +1,11 @@
 import {useAppData} from "@lib/useAppData";
-import type {EditModalProps} from "@lib/useEditor";
+import type {EditProjectModalProps} from "@lib/useEditor";
 import {Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle,} from "@ui/dialog";
 import ProjectForm from "./ProjectForm";
 import {Project} from "@data/project";
 import {FormattedMessage} from "react-intl";
 
-const EditProjectModal = ({show, setShow, id}: EditModalProps) => {
+const EditProjectModal = ({show, setShow, id, onSaved}: EditProjectModalProps) => {
     const {findProject} = useAppData();
     const project: Project | undefined = id !== null ? findProject(id) : undefined;
 
@@ -29,7 +29,10 @@ const EditProjectModal = ({show, setShow, id}: EditModalProps) => {
 
                 <ProjectForm
                     project={project}
-                    onSaved={() => setShow(false)}
+                    onSaved={(projectId) => {
+                        setShow(false);
+                        onSaved?.(projectId);
+                    }}
                 />
             </DialogContent>
         </Dialog>

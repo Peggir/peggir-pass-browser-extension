@@ -1,5 +1,5 @@
 import {DetectionMode, detectionModes, DetectionRule, detectionRuleSchema} from "@data/detectionRule";
-import {SecretItem, secretItemSchema} from "@data/items";
+import {loginItemMaxLengths, SecretItem, secretItemSchema} from "@data/items";
 import {z} from "zod";
 import isValidRegex from "@lib/isValidRegex";
 import {IntlShape} from "react-intl";
@@ -50,7 +50,10 @@ const ruleSchema = (intl: IntlShape) => z
 export type ProjectFormValues = Pick<Project, "name" | "iconSvg" | "detections">;
 
 export const projectFormSchema = (intl: IntlShape) => z.object({
-    name: z.string().trim().min(1, intl.formatMessage({id: "enter-project-name"})),
+    name: z.string()
+        .trim()
+        .min(1, intl.formatMessage({id: "enter-project-name"}))
+        .max(loginItemMaxLengths.name, intl.formatMessage({id: "too-long"}, {max: loginItemMaxLengths.name})),
     iconSvg: z.string().nullable(),
     detections: z.array(ruleSchema(intl)),
 });
