@@ -2,6 +2,7 @@ import {createContext, type ReactNode, useCallback, useContext, useMemo, useStat
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
 import type {Project} from "@data/project";
 import filterProjects from "@lib/filterProjects";
+import type {SecretItem} from "@data/items";
 
 export type AppData = {
     projects: Project[];
@@ -10,10 +11,16 @@ export type AppData = {
 
 type AppDataUpdater = (current: AppData) => AppData;
 
+export type ItemMatch = {
+    project: Project;
+    item: SecretItem;
+};
+
 type AppDataContextValue = {
     projectsAll: Project[];
     projectsSortedFiltered: Project[];
     findProject: (id: string) => Project | undefined;
+    findItem: (id: string) => ItemMatch | undefined;
     isLoading: boolean;
     searchQuery: string;
     setSearchQuery: (searchQuery: string) => void;
@@ -75,9 +82,14 @@ export const AppDataProvider = ({children}: Props) => {
         () => filterProjects(data?.projects ?? [], searchQuery),
         [data, searchQuery],
     );
-
     const findProject = useCallback(
         (id: string): Project | undefined => projectsAll.find((project: Project) => project.id === id),
+        [projectsAll],
+    );
+    const findItem = useCallback(
+        (id: string): ItemMatch | undefined => projectsAll
+            .flatMap((project) => project.items.map((item) => ({project, item})))
+            .find(({item}) => item.id === id),
         [projectsAll],
     );
 
@@ -87,6 +99,7 @@ export const AppDataProvider = ({children}: Props) => {
                 projectsAll,
                 projectsSortedFiltered,
                 findProject,
+                findItem,
                 isLoading,
                 searchQuery,
                 setSearchQuery,

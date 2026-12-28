@@ -17,10 +17,6 @@ export default defineConfig({
         rollupOptions: {
             input: {
                 manager: resolve(import.meta.dirname, "index.html"),
-                content: resolve(
-                    import.meta.dirname,
-                    "src/content.ts"
-                ),
                 background: resolve(
                     import.meta.dirname,
                     "src/background.ts"
@@ -28,7 +24,6 @@ export default defineConfig({
             },
             output: {
                 entryFileNames: (chunk) =>
-                    chunk.name === "content" ||
                     chunk.name === "background"
                         ? "[name].js"
                         : "assets/[name]-[hash].js"

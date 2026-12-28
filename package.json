@@ -29,7 +29,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && node scripts/package.mjs",
+    "build": "tsc --noEmit && vite build && vite build --config vite.content.config.ts && node scripts/package.mjs",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "storybook": "storybook dev -p 6006",

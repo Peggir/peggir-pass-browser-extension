@@ -27,6 +27,17 @@ const local = {
 };
 
 /**
+ * Pretends that the active tab is a local site that matches the Webshop
+ * project, and that autofill always finds a login form.
+ */
+const tabs = {
+    query: async () => [
+        {id: 1, title: "Webshop - Log in", url: "http://localhost:3000/login"},
+    ],
+    sendMessage: async () => ({filled: true}),
+};
+
+/**
  * Chrome defines `window.chrome` itself, so extend it instead of replacing it.
  */
 Object.defineProperty(globalThis, "chrome", {
@@ -34,5 +45,6 @@ Object.defineProperty(globalThis, "chrome", {
     value: {
         ...globalThis.chrome,
         storage: {local},
+        tabs,
     },
 });

@@ -2,6 +2,7 @@ import {readProjects} from "@lib/storage";
 import {matchesProject, type PageInfo} from "@lib/detection";
 import type {Project} from "@data/project";
 import type {SecretItem} from "@data/items";
+import fillLogin, {type FillLoginMessage, type FillLoginResponse} from "@lib/fillLogin";
 
 const chooserId = "peggir-pass-chooser";
 
@@ -13,13 +14,6 @@ type Choice = {
 const isLoginField = (element: Element): element is HTMLInputElement =>
     element instanceof HTMLInputElement &&
     (element.type === "password" || element.autocomplete === "username" || element.type === "email");
-
-const setInputValue = (input: HTMLInputElement, value: string): void => {
-    const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set;
-    setter?.call(input, value);
-    input.dispatchEvent(new Event("input", {bubbles: true}));
-    input.dispatchEvent(new Event("change", {bubbles: true}));
-};
 
 const toChoices = (p: Project) => p.items.map((item: SecretItem): Choice => ({project: p.name, item}));
 
@@ -67,24 +61,10 @@ const openChooser = async (anchor: HTMLInputElement): Promise<void> => {
         button.style.textAlign = "left";
         button.style.width = "100%";
         button.addEventListener("click", () => {
-            const inputs: HTMLInputElement[] = [...document.querySelectorAll("input")];
-            
-            const password: HTMLInputElement | undefined = inputs.find((input: HTMLInputElement): boolean => 
-                input.type === "password");
-            
-            if (password)
-                setInputValue(password, choice.item.password);
-            
-            const username: HTMLInputElement | undefined = inputs.find((input: HTMLInputElement): boolean => 
-                input !== password 
-                && (input.autocomplete === "username" || input.type === "email" || input.type === "text"));
-            
-            if (username)
-                setInputValue(username, choice.item.username);
-            
+            fillLogin(choice.item);
             host.remove();
         });
-        
+
         list.append(button);
     }
 
@@ -105,5 +85,15 @@ document.addEventListener("pointerdown", (event) => {
 
     if (event.target instanceof Node && !(event.target instanceof HTMLInputElement) && !isChooser) {
         document.getElementById(chooserId)?.remove();
+    }
+});
+
+chrome.runtime.onMessage.addListener((
+    message: FillLoginMessage,
+    _sender,
+    sendResponse: (response: FillLoginResponse) => void,
+) => {
+    if (message.type === "fill-login") {
+        sendResponse({filled: fillLogin(message)});
     }
 });

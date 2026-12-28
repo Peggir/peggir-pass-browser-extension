@@ -1,8 +1,8 @@
-import {Avatar, AvatarFallback, AvatarImage} from "@ui/avatar";
 import {Link, useParams} from "react-router";
 import {SecretItem} from "@data/items";
 import {Project} from "@data/project";
 import {twJoin} from "tailwind-merge";
+import ProjectItemAvatar from "@components/widgets/secrets/details/header/ProjectItemAvatar";
 
 type Props = {
     project: Project,
@@ -21,20 +21,10 @@ const ProjectItemsListItem = ({project, item}: Props) => {
             to={`/item/${item.id}`}
             aria-selected={itemId === item.id}
         >
-            <Avatar className="rounded-lg after:rounded-lg">
-                <AvatarImage
-                    className="rounded-lg"
-                    src={
-                        project.iconSvg
-                            ? `data:image/svg+xml,${encodeURIComponent(project.iconSvg)}`
-                            : undefined
-                    }
-                    alt={item.name}
-                />
-                <AvatarFallback className="rounded-lg text-xs">
-                    {item.name.trim().slice(0, 2).toUpperCase()}
-                </AvatarFallback>
-            </Avatar>
+            <ProjectItemAvatar
+                project={project}
+                item={item}
+            />
 
             <div className={"flex min-w-0 flex-1 flex-col"}>
                 <p className={"text-sm truncate"}>
