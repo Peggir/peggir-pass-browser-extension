@@ -5,7 +5,7 @@ import ProjectForm from "./ProjectForm";
 import {Project} from "@data/project";
 import {FormattedMessage} from "react-intl";
 
-const EditProjectModal = ({show, setShow, id, onSaved}: EditProjectModalProps) => {
+const EditProjectModal = ({show, setShow, id, onSaved, onDelete}: EditProjectModalProps) => {
     const {findProject} = useAppData();
     const project: Project | undefined = id !== null ? findProject(id) : undefined;
 
@@ -29,6 +29,7 @@ const EditProjectModal = ({show, setShow, id, onSaved}: EditProjectModalProps) =
 
                 <ProjectForm
                     project={project}
+                    onDelete={onDelete}
                     onSaved={(projectId) => {
                         setShow(false);
                         onSaved?.(projectId);

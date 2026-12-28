@@ -1,15 +1,21 @@
-import {ChevronDownIcon, PlusIcon, SettingsIcon} from "lucide-react";
+import {ChevronDownIcon, PlusIcon, SettingsIcon, Trash2Icon} from "lucide-react";
 import {FormattedMessage} from "react-intl";
 import type {Project} from "@data/project";
 import {useEditor} from "@lib/useEditor";
-import {DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger} from "@ui/dropdown-menu";
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuSeparator,
+    DropdownMenuTrigger
+} from "@ui/dropdown-menu";
 
 type Props = {
     project: Project,
 };
 
 const ProjectMenu = ({project}: Props) => {
-    const {showEditItem, showEditProject} = useEditor();
+    const {showDeleteProject, showEditItem, showEditProject} = useEditor();
 
     return (
         <DropdownMenu>
@@ -33,11 +39,22 @@ const ProjectMenu = ({project}: Props) => {
                     <PlusIcon/>
                     <FormattedMessage id={"new-item"}/>
                 </DropdownMenuItem>
+
                 <DropdownMenuItem
                     onClick={() => showEditProject(project.id)}
                 >
                     <SettingsIcon/>
                     <FormattedMessage id={"project-settings"}/>
+                </DropdownMenuItem>
+
+                <DropdownMenuSeparator/>
+
+                <DropdownMenuItem
+                    variant={"destructive"}
+                    onClick={() => showDeleteProject(project.id)}
+                >
+                    <Trash2Icon/>
+                    <FormattedMessage id={"delete-project"}/>
                 </DropdownMenuItem>
             </DropdownMenuContent>
         </DropdownMenu>

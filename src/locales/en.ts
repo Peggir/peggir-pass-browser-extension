@@ -79,6 +79,15 @@ const messages: Record<string, string> = {
     "password-characters.lowercase": "Lowercase (a-z)",
     "password-characters.numbers": "Numbers (0-9)",
     "password-characters.symbols": "Symbols (!@#)",
+    "delete": "Delete",
+    "more-options": "More options",
+    "delete-item": "Delete item",
+    "delete-item.title": "Delete item “{name}”?",
+    "delete-item.description": "This item will be removed from {project}. You cannot undo this.",
+    "delete-project": "Delete project",
+    "delete-project.title": "Delete project “{name}”?",
+    "delete-project.description": "{itemCount, plural, =0 {This project has no items.} one {The item in this project will also be deleted.} other {All # items in this project will also be deleted.}} You cannot undo this.",
+    "cannot-delete": "Deleting failed. Please try again.",
     "": "",
 };
 

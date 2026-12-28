@@ -9,7 +9,7 @@ const packageJson = JSON.parse(
 );
 
 const version = packageJson.version;
-const filename = `peggir-pass-${version}.zip`;
+const filename = `peggir-pass-chrome-extension-${version}.zip`;
 
 mkdirSync("release", {recursive: true});
 

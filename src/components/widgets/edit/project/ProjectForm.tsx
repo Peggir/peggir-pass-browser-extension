@@ -14,13 +14,15 @@ import {FormattedMessage, useIntl} from "react-intl";
 import {useId} from "react";
 import FormLabel from "@components/widgets/form/FormLabel";
 import {loginItemMaxLengths} from "@data/items";
+import {Trash2Icon} from "lucide-react";
 
 type Props = {
     project?: Project;
     onSaved: (projectId: string) => void;
+    onDelete?: (projectId: string) => void;
 };
 
-const ProjectForm = ({project, onSaved}: Props) => {
+const ProjectForm = ({project, onSaved, onDelete}: Props) => {
     const intl = useIntl();
     const nameFieldId = useId();
     const {updateData} = useAppData();
@@ -96,6 +98,19 @@ const ProjectForm = ({project, onSaved}: Props) => {
                 <FieldError errors={[errors.root]}/>
 
                 <DialogFooter>
+                    {
+                        (project && onDelete) &&
+                        <Button
+                            type="button"
+                            variant="destructive"
+                            className={"sm:mr-auto"}
+                            onClick={() => onDelete(project.id)}
+                        >
+                            <Trash2Icon/>
+                            <FormattedMessage id={"delete-project"}/>
+                        </Button>
+                    }
+
                     <DialogClose
                         render={<Button type="button" variant="outline"/>}
                     >
