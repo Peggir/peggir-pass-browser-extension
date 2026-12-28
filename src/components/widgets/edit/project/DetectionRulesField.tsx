@@ -17,7 +17,7 @@ const DetectionRulesField = () => {
     const addRule = () => append(
         {
             id: crypto.randomUUID(),
-            mode: "contains",
+            mode: "title-contains",
             value: "",
         },
         {

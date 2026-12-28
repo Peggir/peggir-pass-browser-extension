@@ -14,7 +14,7 @@ const ProjectListItem = ({project}: Props) => {
     return (
         <li className={"flex w-full flex-col items-start justify-start"}>
             <button
-                className={"group flex w-full min-w-0 items-center gap-1 text-left text-xs text-muted-foreground"}
+                className={"px-2 group flex w-full min-w-0 items-center gap-1 text-left text-xs text-muted-foreground"}
                 onClick={() => showEditProject(project.id)}
             >
                 <span className={"min-w-0 truncate"}>

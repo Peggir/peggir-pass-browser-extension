@@ -1,7 +1,7 @@
 import {useId, useMemo} from "react";
 import {Controller, useFormContext, useWatch} from "react-hook-form";
 import {ChevronDown, Trash2} from "lucide-react";
-import type {DetectionRule} from "@data/detectionRule";
+import type {DetectionMode} from "@data/detectionRule";
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -15,7 +15,7 @@ import {ProjectFormValues} from "@data/project";
 import {useIntl} from "react-intl";
 
 type DetectionModeOption = {
-    value: DetectionRule["mode"],
+    value: DetectionMode,
     label: string,
     placeholder: string
 };
@@ -36,14 +36,19 @@ const DetectionRuleRow = ({index, onRemove}: Props) => {
     const mode = useWatch({control, name: `detections.${index}.mode`});
     const modeOptions: DetectionModeOption[] = useMemo(() => ([
         {
-            value: "contains",
+            value: "title-contains",
             label: intl.formatMessage({id: "detection-mode.text.label"}),
             placeholder: intl.formatMessage({id: "detection-mode.text.placeholder"}),
         },
         {
-            value: "regex",
+            value: "title-regex",
             label: intl.formatMessage({id: "detection-mode.regex.label"}),
             placeholder: intl.formatMessage({id: "detection-mode.regex.placeholder"}),
+        },
+        {
+            value: "url-contains",
+            label: intl.formatMessage({id: "detection-mode.url.label"}),
+            placeholder: intl.formatMessage({id: "detection-mode.url.placeholder"}),
         },
     ]), [intl]);
     const selectedMode = modeOptions.find(({value}) => value === mode);
@@ -105,7 +110,7 @@ const DetectionRuleRow = ({index, onRemove}: Props) => {
 
                 <InputGroupInput
                     {...register(`detections.${index}.value`)}
-                    className={mode === "regex" ? "font-mono" : undefined}
+                    className={mode === "title-regex" ? "font-mono" : undefined}
                     placeholder={selectedMode?.placeholder}
                     autoComplete="off"
                     spellCheck={false}

@@ -10,8 +10,13 @@ const sampleAppData: AppData = {
             detections: [
                 {
                     id: "01a2b3ee-60b8-7549-b021-6fa1e65ffefd",
-                    mode: "contains",
+                    mode: "title-contains",
                     value: "Webshop",
+                },
+                {
+                    id: "01a2b3ee-60b8-7549-b021-6fa1e65ffefe",
+                    mode: "url-contains",
+                    value: "webshop.example.com",
                 },
             ],
             items: [
@@ -37,7 +42,13 @@ const sampleAppData: AppData = {
             id: "01a2b3ee-d7d8-70bb-a077-21e0936cc7f8",
             name: "Customer portal",
             iconSvg: null,
-            detections: [],
+            detections: [
+                {
+                    id: "01a2b3ee-d7d8-70bb-a077-0000000000d1",
+                    mode: "url-contains",
+                    value: "portal.example.com",
+                },
+            ],
             items: [
                 {
                     type: "login",
@@ -63,7 +74,7 @@ const sampleAppData: AppData = {
             detections: [
                 {
                     id: "01a2b400-0001-7000-8000-0000000000d1",
-                    mode: "contains",
+                    mode: "title-contains",
                     value: "Booking",
                 },
             ],
@@ -98,7 +109,13 @@ const sampleAppData: AppData = {
             id: "01a2b400-0002-7000-8000-000000000001",
             name: "CMS",
             iconSvg: sampleLogo,
-            detections: [],
+            detections: [
+                {
+                    id: "01a2b400-0002-7000-8000-0000000000d1",
+                    mode: "url-contains",
+                    value: "cms.example.com/admin",
+                },
+            ],
             items: [
                 {
                     type: "login",
@@ -149,8 +166,13 @@ const sampleAppData: AppData = {
             detections: [
                 {
                     id: "01a2b400-0004-7000-8000-0000000000d1",
-                    mode: "regex",
+                    mode: "title-regex",
                     value: "^Invoic(e|ing)",
+                },
+                {
+                    id: "01a2b400-0004-7000-8000-0000000000d2",
+                    mode: "url-contains",
+                    value: "invoicing.example.com",
                 },
             ],
             items: [
@@ -176,7 +198,23 @@ const sampleAppData: AppData = {
             id: "01a2b400-0005-7000-8000-000000000001",
             name: "Learning environment",
             iconSvg: null,
-            detections: [],
+            detections: [
+                {
+                    id: "01a2b400-0005-7000-8000-0000000000d1",
+                    mode: "url-contains",
+                    value: "learn.example.com",
+                },
+                {
+                    id: "01a2b400-0005-7000-8000-0000000000d2",
+                    mode: "title-contains",
+                    value: "Learning",
+                },
+                {
+                    id: "01a2b400-0005-7000-8000-0000000000d3",
+                    mode: "title-regex",
+                    value: "(course|lesson) \\d+",
+                },
+            ],
             items: [
                 {
                     type: "login",
@@ -208,7 +246,18 @@ const sampleAppData: AppData = {
             id: "01a2b400-0006-7000-8000-000000000001",
             name: "Restaurant ordering",
             iconSvg: sampleLogo,
-            detections: [],
+            detections: [
+                {
+                    id: "01a2b400-0006-7000-8000-0000000000d1",
+                    mode: "url-contains",
+                    value: "localhost:5173",
+                },
+                {
+                    id: "01a2b400-0006-7000-8000-0000000000d2",
+                    mode: "url-contains",
+                    value: "ordering.example.com",
+                },
+            ],
             items: [
                 {
                     type: "login",
@@ -240,7 +289,13 @@ const sampleAppData: AppData = {
             id: "01a2b400-0007-7000-8000-000000000001",
             name: "Staging environment for the internal reporting tool",
             iconSvg: null,
-            detections: [],
+            detections: [
+                {
+                    id: "01a2b400-0007-7000-8000-0000000000d1",
+                    mode: "url-contains",
+                    value: "staging.reporting.internal.example.com/dashboard/overview?environment=staging",
+                },
+            ],
             items: [
                 {
                     type: "login",
@@ -264,7 +319,13 @@ const sampleAppData: AppData = {
             id: "01a2b400-0008-7000-8000-000000000001",
             name: "Support desk",
             iconSvg: sampleLogo,
-            detections: [],
+            detections: [
+                {
+                    id: "01a2b400-0008-7000-8000-0000000000d1",
+                    mode: "url-contains",
+                    value: "/support/login",
+                },
+            ],
             items: [
                 {
                     type: "login",

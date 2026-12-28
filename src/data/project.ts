@@ -1,4 +1,4 @@
-import {DetectionRule, detectionRuleSchema} from "@data/detectionRule";
+import {DetectionMode, detectionModes, DetectionRule, detectionRuleSchema} from "@data/detectionRule";
 import {SecretItem, secretItemSchema} from "@data/items";
 import {z} from "zod";
 import isValidRegex from "@lib/isValidRegex";
@@ -15,15 +15,21 @@ export type Project = {
 export const projectSchema: z.ZodType<Project> = z.object({
     id: z.string(),
     name: z.string().min(1),
-    iconSvg: z.string(),
+    iconSvg: z.string().nullable(),
     detections: z.array(detectionRuleSchema),
     items: z.array(secretItemSchema),
 });
 
+const emptyRuleMessages: Record<DetectionMode, string> = {
+    "title-contains": "enter-text-or-remove-rule",
+    "title-regex": "enter-regex-or-remove-rule",
+    "url-contains": "enter-url-or-remove-rule",
+};
+
 const ruleSchema = (intl: IntlShape) => z
     .object({
         id: z.string(),
-        mode: z.enum(["contains", "regex"]),
+        mode: z.enum(detectionModes),
         value: z.string(),
     })
     .superRefine(({mode, value}, context) => {
@@ -31,11 +37,9 @@ const ruleSchema = (intl: IntlShape) => z
             context.addIssue({
                 code: "custom",
                 path: ["value"],
-                message: mode === "regex"
-                    ? intl.formatMessage({id: "enter-regex-or-remove-rule"})
-                    : intl.formatMessage({id: "enter-text-or-remove-rule"}),
+                message: intl.formatMessage({id: emptyRuleMessages[mode]}),
             });
-        } else if (mode === "regex" && !isValidRegex(value)) {
+        } else if (mode === "title-regex" && !isValidRegex(value)) {
             context.addIssue({
                 code: "custom",
                 path: ["value"],
@@ -43,7 +47,6 @@ const ruleSchema = (intl: IntlShape) => z
             });
         }
     });
-
 export type ProjectFormValues = Pick<Project, "name" | "iconSvg" | "detections">;
 
 export const projectFormSchema = (intl: IntlShape) => z.object({

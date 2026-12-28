@@ -8,7 +8,7 @@ type Props = {
 
 const ProjectItemsList = ({project}: Props) => {
     return (
-        <ol className={"flex w-full flex-col gap-0.5"}>
+        <ol className={"flex w-full flex-col gap-0.5 mt-1"}>
             {project.items.map((item: SecretItem) =>
                 <ProjectItemsListItem
                     key={item.id}

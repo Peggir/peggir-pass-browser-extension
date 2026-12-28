@@ -1,8 +1,7 @@
-import {readData} from "@lib/storage";
-import {matchesProject} from "@lib/detection";
-import {Project} from "@data/project";
-import {AppDataExport} from "@data/appDataExport";
-import {SecretItem} from "@data/items";
+import {readProjects} from "@lib/storage";
+import {matchesProject, type PageInfo} from "@lib/detection";
+import type {Project} from "@data/project";
+import type {SecretItem} from "@data/items";
 
 const chooserId = "peggir-pass-chooser";
 
@@ -27,10 +26,10 @@ const toChoices = (p: Project) => p.items.map((item: SecretItem): Choice => ({pr
 const openChooser = async (anchor: HTMLInputElement): Promise<void> => {
     document.getElementById(chooserId)?.remove();
 
-    const data: AppDataExport = await readData();
-    const matchingProjects: Project[] = data
-        .projects
-        .filter((project: Project): boolean => matchesProject(project, document.title));
+    const projects: Project[] = await readProjects();
+    const page: PageInfo = {title: document.title, url: location.href};
+    const matchingProjects: Project[] = projects
+        .filter((project: Project): boolean => matchesProject(project, page));
     const suggestions: Choice[] = matchingProjects.flatMap((match: Project): Choice[] => toChoices(match));
 
     if (!suggestions.length)
@@ -100,8 +99,11 @@ document.addEventListener("focusin", (event) => {
         void openChooser(event.target);
     }
 });
+
 document.addEventListener("pointerdown", (event) => {
-    if (event.target instanceof Node && !(event.target instanceof HTMLInputElement)) {
+    const isChooser = event.target instanceof Element && event.target.id === chooserId;
+
+    if (event.target instanceof Node && !(event.target instanceof HTMLInputElement) && !isChooser) {
         document.getElementById(chooserId)?.remove();
     }
 });
