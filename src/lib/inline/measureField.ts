@@ -8,7 +8,7 @@ export type MeasuredField = {
     };
 };
 
-const maxButtonSize = 24;
+const maxButtonSize = 20;
 const margin = 6;
 
 /**

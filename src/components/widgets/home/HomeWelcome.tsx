@@ -3,6 +3,7 @@ import {FoldersIcon, KeyRound} from "lucide-react";
 import {Button} from "@ui/button";
 import {useEditor} from "@lib/useEditor";
 import {FormattedMessage} from "react-intl";
+import AppLogo from "@components/widgets/logo/AppLogo";
 
 
 const HomeWelcome = () => {
@@ -10,8 +11,8 @@ const HomeWelcome = () => {
     return (
         <Empty>
             <EmptyHeader>
-                <EmptyMedia variant="icon">
-                    <KeyRound/>
+                <EmptyMedia>
+                    <AppLogo className={"size-14"}/>
                 </EmptyMedia>
                 <EmptyTitle>
                     <FormattedMessage id={"welcome-to-app"}/>
@@ -20,6 +21,7 @@ const HomeWelcome = () => {
                     <FormattedMessage id={"app-description"}/>
                 </EmptyDescription>
             </EmptyHeader>
+
             <EmptyContent className="flex-row justify-center gap-2">
                 <Button
                     variant={"outline"}

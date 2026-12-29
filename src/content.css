@@ -28,8 +28,6 @@
     --color-muted-foreground: var(--muted-foreground);
     --color-border: var(--border);
     --color-ring: var(--ring);
-    --color-brand: var(--brand);
-    --color-brand-foreground: var(--brand-foreground);
 }
 
 :host {
@@ -44,8 +42,6 @@
     --muted-foreground: oklch(0.552 0.016 285.938);
     --border: oklch(0.92 0.004 286.32);
     --ring: oklch(0.585 0.233 277.117);
-    --brand: oklch(0.962 0.018 272.314);
-    --brand-foreground: oklch(0.457 0.24 277.023);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -55,8 +51,6 @@
         --muted: oklch(0.274 0.006 286.033);
         --muted-foreground: oklch(0.705 0.015 286.067);
         --border: oklch(1 0 0 / 10%);
-        --brand: oklch(0.359 0.144 278.697);
-        --brand-foreground: oklch(0.93 0.034 272.788);
     }
 }
 

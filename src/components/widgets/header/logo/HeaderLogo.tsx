@@ -1,19 +1,16 @@
-import {KeyRound} from "lucide-react";
 import {Link} from "react-router";
 import {useIntl} from "react-intl";
+import AppLogo from "@components/widgets/logo/AppLogo";
 
 const HeaderLogo = () => {
     const intl = useIntl();
     return (
         <Link
             to={"/"}
+            className={"shrink-0 rounded-full"}
             aria-label={intl.formatMessage({id: "app.title"})}
         >
-            <div
-                className="size-[40px]  bg-indigo-50 dark:bg-indigo-600/30 shrink-0 rounded-lg flex items-center justify-center"
-            >
-                <KeyRound size={18}/>
-            </div>
+            <AppLogo className={"size-8"}/>
         </Link>
     );
 };

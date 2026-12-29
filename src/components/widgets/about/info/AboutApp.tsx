@@ -1,4 +1,4 @@
-import {KeyRound} from "lucide-react";
+import AppLogo from "@components/widgets/logo/AppLogo";
 import {FormattedMessage} from "react-intl";
 import {links} from "@data/links";
 import TextLink from "@components/widgets/about/info/links/TextLink";
@@ -12,12 +12,7 @@ const AboutApp = ({version}: Props) => {
         <section
             className={"flex w-72 shrink-0 flex-col items-center justify-center gap-4 border-r p-6 text-center"}
         >
-            {/* TODO - Reusable actual logo */}
-            <div
-                className={"flex size-16 items-center justify-center rounded-2xl bg-indigo-50 dark:bg-indigo-600/30"}
-            >
-                <KeyRound size={28}/>
-            </div>
+            <AppLogo className={"size-20"}/>
 
             <div className={"flex flex-col gap-1"}>
                 <h2 className={"text-xl font-semibold"}>
