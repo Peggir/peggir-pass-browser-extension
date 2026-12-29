@@ -92,6 +92,7 @@ const messages: Record<string, string> = {
     "import": "Import",
     "export-option": "Export...",
     "import-option": "Import...",
+    "search-items-placeholder": "Search items...",
     "import.description": "New projects and items are added to what you already have. Nothing is changed or removed.",
     "import.choose-file": "Choose a JSON file",
     "import.invalid-file": "This is not a valid Peggir Pass export.",
@@ -101,6 +102,11 @@ const messages: Record<string, string> = {
     "import.new-items": "{count, plural, =0 {No new items} one {# new item} other {# new items}}",
     "import.new-rules": "{count, plural, =0 {No new detection rules} one {# new detection rule} other {# new detection rules}}",
     "import.skipped-items": "{count, plural, one {# item is already there and will be skipped} other {# items are already there and will be skipped}}",
+    "options": "Options",
+    "about-and-help": "About & help",
+    "light-mode": "Light mode",
+    "dark-mode": "Dark mode",
+    "clear-search-query": "Clear search",
     "": "",
 };
 
