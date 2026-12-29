@@ -1,5 +1,5 @@
 import {execFileSync} from "node:child_process";
-import {mkdirSync, readFileSync} from "node:fs";
+import {mkdirSync, readFileSync, rmSync} from "node:fs";
 
 const packageJson = JSON.parse(
     readFileSync(
@@ -9,13 +9,16 @@ const packageJson = JSON.parse(
 );
 
 const version = packageJson.version;
-const filename = `peggir-pass-chrome-extension-${version}.zip`;
+const filename = `peggir-pass-chrome-extension-v${version}.zip`;
 
 mkdirSync("release", {recursive: true});
 
+/* Otherwise `zip` adds the new files to the existing zip, and keeps old ones. */
+rmSync(`release/${filename}`, {force: true});
+
 execFileSync(
     "zip",
-    ["-qr", `../release/${filename}`, "."],
+    ["-qrD", `../release/${filename}`, ".", "-x", "*.DS_Store"],
     {
         cwd: "dist",
         stdio: "inherit"

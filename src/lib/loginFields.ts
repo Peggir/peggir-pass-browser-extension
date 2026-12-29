@@ -4,6 +4,7 @@ export type LoginFields = {
 };
 
 const usernameTypes = ["text", "email", "tel"];
+const usernameNames = /^(user|user-?_?name|e-?_?mail|login)$/i;
 
 const isFillable = (input: HTMLInputElement): boolean =>
     !input.disabled && !input.readOnly && input.checkVisibility();
@@ -21,7 +22,8 @@ const findUsernameInput = (
 
     return explicit ?? (passwordInput
         ? candidates.at(-1)
-        : candidates.find((input) => input.type === "email"));
+        : candidates.find(({type, name, id}) =>
+            type === "email" || usernameNames.test(name) || usernameNames.test(id)));
 };
 
 export const findLoginFields = (): LoginFields => {
