@@ -4,7 +4,7 @@ import preview from "../../.storybook/preview";
 import App from "@/App";
 
 const meta = preview.meta({
-    title: "Application/Peggir Pass",
+    title: "Popup",
     component: App,
 });
 

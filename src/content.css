@@ -1,0 +1,77 @@
+/**
+ * Styles for the button and the list on websites. They are only used inside
+ * the shadow root, so they do not change the website itself.
+ */
+@layer theme, base, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./components/widgets/inline";
+
+/**
+ * Pixels instead of rem, because rem depends on the font size of the website.
+ */
+@theme {
+    --spacing: 4px;
+    --text-xs: 12px;
+    --text-sm: 14px;
+    --radius-md: 6px;
+    --radius-lg: 8px;
+    --radius-xl: 12px;
+}
+
+@theme inline {
+    --color-popover: var(--popover);
+    --color-foreground: var(--foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-border: var(--border);
+    --color-ring: var(--ring);
+    --color-brand: var(--brand);
+    --color-brand-foreground: var(--brand-foreground);
+}
+
+:host {
+    all: initial !important;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    z-index: 2147483647 !important;
+    --popover: oklch(1 0 0);
+    --foreground: oklch(0.141 0.005 285.823);
+    --muted: oklch(0.967 0.001 286.375);
+    --muted-foreground: oklch(0.552 0.016 285.938);
+    --border: oklch(0.92 0.004 286.32);
+    --ring: oklch(0.585 0.233 277.117);
+    --brand: oklch(0.962 0.018 272.314);
+    --brand-foreground: oklch(0.457 0.24 277.023);
+}
+
+@media (prefers-color-scheme: dark) {
+    :host {
+        --popover: oklch(0.21 0.006 285.885);
+        --foreground: oklch(0.985 0 0);
+        --muted: oklch(0.274 0.006 286.033);
+        --muted-foreground: oklch(0.705 0.015 286.067);
+        --border: oklch(1 0 0 / 10%);
+        --brand: oklch(0.359 0.144 278.697);
+        --brand-foreground: oklch(0.93 0.034 272.788);
+    }
+}
+
+/**
+ * Tailwind normally sets these defaults with @property, which does not work
+ * inside a shadow root.
+ */
+@layer base {
+    *, ::before, ::after {
+        --tw-border-style: solid;
+        --tw-shadow: 0 0 #0000;
+        --tw-inset-shadow: 0 0 #0000;
+        --tw-ring-shadow: 0 0 #0000;
+        --tw-inset-ring-shadow: 0 0 #0000;
+        --tw-ring-offset-shadow: 0 0 #0000;
+        border-color: var(--border);
+    }
+}

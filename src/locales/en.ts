@@ -129,6 +129,9 @@ const messages: Record<string, string> = {
     "about.access": "Why it needs access to all websites",
     "about.access.description": "To recognize your projects by their title or URL, and to fill in login forms. What it reads never leaves your browser.",
     "about.report-problem": "Report a problem",
+    "inline.show-logins": "Show logins from Peggir Pass",
+    "inline.logins": "Logins",
+    "inline.open-details": "Open in Peggir Pass",
     "": "",
 };
 
