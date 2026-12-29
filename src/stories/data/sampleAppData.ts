@@ -1,12 +1,12 @@
 import type {AppData} from "@lib/useAppData";
-import sampleLogo from "./sampleLogo";
+import {sampleLogos, sampleLogo2, sampleLogo3, sampleLogo4, sampleLogo5, sampleLogo6} from "./sampleLogos";
 
 const sampleAppData: AppData = {
     projects: [
         {
             id: "01a2b3ee-86d3-722c-a70d-5bbdc5c498c2",
             name: "Webshop",
-            iconSvg: sampleLogo,
+            iconSvg: sampleLogos,
             detections: [
                 {
                     id: "01a2b3ee-60b8-7549-b021-6fa1e65ffefd",
@@ -70,7 +70,7 @@ const sampleAppData: AppData = {
         {
             id: "01a2b400-0001-7000-8000-000000000001",
             name: "Booking system",
-            iconSvg: sampleLogo,
+            iconSvg: sampleLogo2,
             detections: [
                 {
                     id: "01a2b400-0001-7000-8000-0000000000d1",
@@ -108,7 +108,7 @@ const sampleAppData: AppData = {
         {
             id: "01a2b400-0002-7000-8000-000000000001",
             name: "CMS",
-            iconSvg: sampleLogo,
+            iconSvg: sampleLogo3,
             detections: [
                 {
                     id: "01a2b400-0002-7000-8000-0000000000d1",
@@ -162,7 +162,7 @@ const sampleAppData: AppData = {
         {
             id: "01a2b400-0004-7000-8000-000000000001",
             name: "Invoicing",
-            iconSvg: sampleLogo,
+            iconSvg: sampleLogo4,
             detections: [
                 {
                     id: "01a2b400-0004-7000-8000-0000000000d1",
@@ -245,7 +245,7 @@ const sampleAppData: AppData = {
         {
             id: "01a2b400-0006-7000-8000-000000000001",
             name: "Restaurant ordering",
-            iconSvg: sampleLogo,
+            iconSvg: sampleLogo5,
             detections: [
                 {
                     id: "01a2b400-0006-7000-8000-0000000000d1",
@@ -318,7 +318,7 @@ const sampleAppData: AppData = {
         {
             id: "01a2b400-0008-7000-8000-000000000001",
             name: "Support desk",
-            iconSvg: sampleLogo,
+            iconSvg: sampleLogo6,
             detections: [
                 {
                     id: "01a2b400-0008-7000-8000-0000000000d1",
