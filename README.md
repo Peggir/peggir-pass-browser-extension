@@ -12,8 +12,8 @@
 <p align="center">
   <a href="https://pass.peggir.com">Website</a> ·
   <a href="https://pass.peggir.com/storybook">Live demo</a> ·
-  <a href="https://github.com/Peggir/peggir-pass-chrome-extension/releases">Releases</a> ·
-  <a href="https://github.com/Peggir/peggir-pass-chrome-extension/issues">Report a problem</a>
+  <a href="https://github.com/Peggir/peggir-pass-browser-extension/releases">Releases</a> ·
+  <a href="https://github.com/Peggir/peggir-pass-browser-extension/issues">Report a problem</a>
 </p>
 
 ![Peggir Pass, the password manager for your dev environments, with test accounts sorted by project](docs/images/overview.png)
@@ -133,7 +133,7 @@ Coming soon.
 ### Manual installation
 
 1. Download the latest zip file from
-   the [releases page](https://github.com/Peggir/peggir-pass-chrome-extension/releases).
+   the [releases page](https://github.com/Peggir/peggir-pass-browser-extension/releases).
 2. Unzip it into a folder that you want to keep. Chrome loads the extension from that folder.
 3. Open `chrome://extensions`.
 4. Turn on **Developer mode** in the top right corner.
@@ -204,8 +204,8 @@ Peggir Pass is built with React, TypeScript, Vite, Tailwind CSS and shadcn/ui.
 ### Clone and build
 
 ```bash
-git clone https://github.com/Peggir/peggir-pass-chrome-extension.git
-cd peggir-pass-chrome-extension
+git clone https://github.com/Peggir/peggir-pass-browser-extension.git
+cd peggir-pass-browser-extension
 npm install
 npm run build
 ```
@@ -285,7 +285,7 @@ Peggir Pass is made for Chrome. Other browsers are not officially supported yet.
 
 ## Contributing
 
-Found a bug or have an idea? [Open an issue](https://github.com/Peggir/peggir-pass-chrome-extension/issues). Never
+Found a bug or have an idea? [Open an issue](https://github.com/Peggir/peggir-pass-browser-extension/issues). Never
 include real passwords or other private data in an issue or screenshot.
 
 Pull requests are welcome. For larger changes, please open an issue first. Run `npm run lint` and `npm run build` before

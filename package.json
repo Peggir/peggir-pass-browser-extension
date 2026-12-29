@@ -11,11 +11,11 @@
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Peggir/peggir-pass.git"
+    "url": "git+https://github.com/Peggir/peggir-pass-browser-extension.git"
   },
-  "homepage": "https://github.com/Peggir/peggir-pass#readme",
+  "homepage": "https://github.com/Peggir/peggir-pass-browser-extension#readme",
   "bugs": {
-    "url": "https://github.com/Peggir/peggir-pass/issues"
+    "url": "https://github.com/Peggir/peggir-pass-browser-extension/issues"
   },
   "type": "module",
   "scripts": {

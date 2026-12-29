@@ -1,5 +1,5 @@
 const websiteUrl = "https://pass.peggir.com";
-const githubUrl = "https://github.com/Peggir/peggir-pass-chrome-extension";
+const githubUrl = "https://github.com/Peggir/peggir-pass-browser-extension";
 
 type Links = {
     website: {
