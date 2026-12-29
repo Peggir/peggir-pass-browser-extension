@@ -2,6 +2,7 @@ import {
     ChevronDownIcon,
     CircleHelp,
     Download,
+    EllipsisVertical,
     FolderPlusIcon,
     KeyRound,
     Moon,
@@ -20,7 +21,7 @@ import {
     DropdownMenuSeparator,
     DropdownMenuTrigger
 } from "@ui/dropdown-menu";
-import {useRef} from "react";
+import exportProjects from "@lib/importExport/exportProjects";
 import {useNavigate} from "react-router";
 import {useTheme} from "@lib/useTheme";
 import {useAppData} from "@lib/useAppData";
@@ -30,37 +31,9 @@ import {FormattedMessage} from "react-intl";
 
 const ManagerHeader = () => {
     const {isDark, toggleTheme} = useTheme();
-    const {showEditItem, showEditProject} = useEditor();
-    const {searchQuery, setSearchQuery} = useAppData();
+    const {showEditItem, showEditProject, showImport} = useEditor();
+    const {projectsAll, searchQuery, setSearchQuery} = useAppData();
     const navigate = useNavigate();
-    const fileRef = useRef<HTMLInputElement>(null);
-    const importFile = async (file?: File) => {
-        if (!file) return;
-
-        // try {
-        //     const incoming = parseImport(await file.text());
-        //     const replace = window.confirm(
-        //         'Replace all existing data? OK = replace, Cancel = merge.'
-        //     );
-        //
-        //     await updateData(
-        //         replace ? incoming : mergeData(data, incoming)
-        //     );
-        //
-        //     // setProjectId(null);
-        //     // setItemId(null);
-        //     // setPanel('empty');
-        //     // setError('');
-        // } catch {
-        //     // setError('Import failed: invalid JSON, unsupported schema or storage error.');
-        // } finally {
-        //     if (fileRef.current) {
-        //         fileRef.current.value = '';
-        //     }
-        // }
-    };
-
-    // TODO - Cleanup this file
 
     return (
         <header className="border-b p-4 flex flex-row items-center justify-start gap-4">
@@ -115,7 +88,7 @@ const ManagerHeader = () => {
                             render={<Button variant="outline" size="icon"/>}
                             aria-label="About, help and settings"
                         >
-                            <CircleHelp size={19}/>
+                            <EllipsisVertical size={19}/>
                         </DropdownMenuTrigger>
 
                         <DropdownMenuContent align="end">
@@ -126,21 +99,19 @@ const ManagerHeader = () => {
                                 About & help
                             </DropdownMenuItem>
 
-                            <DropdownMenuItem
-                                onClick={() => {
-                                    // if (data !== null)
-                                    // exportData(data);
-                                }}
-                            >
-                                <Download size={16}/>
-                                Export JSON
+                            <DropdownMenuSeparator/>
+
+                            <DropdownMenuItem onClick={showImport}>
+                                <Upload size={16}/>
+                                <FormattedMessage id={"import-option"}/>
                             </DropdownMenuItem>
 
                             <DropdownMenuItem
-                                onClick={() => fileRef.current?.click()}
+                                disabled={projectsAll.length === 0}
+                                onClick={() => exportProjects(projectsAll)}
                             >
-                                <Upload size={16}/>
-                                Import JSON
+                                <Download size={16}/>
+                                <FormattedMessage id={"export-option"}/>
                             </DropdownMenuItem>
 
                             <DropdownMenuSeparator/>
@@ -155,16 +126,6 @@ const ManagerHeader = () => {
                     </DropdownMenu>
                 </ButtonGroup>
             </ButtonGroup>
-
-            <input
-                ref={fileRef}
-                type="file"
-                accept="application/json,.json"
-                hidden
-                onChange={(event) =>
-                    void importFile(event.target.files?.[0])
-                }
-            />
         </header>
     );
 };

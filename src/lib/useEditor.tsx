@@ -3,6 +3,7 @@ import DeleteItemModal from "@components/widgets/delete/item/DeleteItemModal";
 import DeleteProjectModal from "@components/widgets/delete/project/DeleteProjectModal";
 import EditItemModal from "@components/widgets/edit/item/EditItemModal";
 import EditProjectModal from "@components/widgets/edit/project/EditProjectModal";
+import ImportModal from "@components/widgets/import/ImportModal";
 
 type EditState = {
     show: boolean,
@@ -26,6 +27,8 @@ export type EditItemModalProps = EditItemState & WithSetShow;
 
 export type DeleteModalProps = EditState & WithSetShow;
 
+export type ImportModalProps = Pick<EditState, "show"> & WithSetShow;
+
 type ShowEditProjectFn = (id: string | null) => void;
 
 type ShowEditItemFn = (id: string | null, projectId?: string) => void;
@@ -37,6 +40,7 @@ type EditorContextValue = {
     showEditItem: ShowEditItemFn,
     showDeleteProject: ShowDeleteFn,
     showDeleteItem: ShowDeleteFn,
+    showImport: () => void,
 };
 
 const EditorContext = createContext<EditorContextValue | null>(null);
@@ -56,6 +60,8 @@ type Props = {
 };
 
 export const EditorProvider = ({children}: Props) => {
+    const [showImportModal, setShowImportModal] = useState(false);
+    const showImport = useCallback(() => setShowImportModal(true), []);
     const [editProjectModalConfig, setEditProjectModalConfig] = useState<EditState>({show: false, id: null});
     const [editItemModalConfig, setEditItemModalConfig] = useState<EditItemState>({
         show: false,
@@ -95,6 +101,7 @@ export const EditorProvider = ({children}: Props) => {
                 showEditItem,
                 showDeleteProject,
                 showDeleteItem,
+                showImport,
             }}
         >
             {children}
@@ -118,6 +125,11 @@ export const EditorProvider = ({children}: Props) => {
             <DeleteItemModal
                 {...deleteItemModalConfig}
                 setShow={(show: boolean) => setDeleteItemModalConfig(prev => ({...prev, show}))}
+            />
+
+            <ImportModal
+                show={showImportModal}
+                setShow={setShowImportModal}
             />
         </EditorContext.Provider>
     );
