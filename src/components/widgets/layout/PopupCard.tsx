@@ -1,5 +1,5 @@
 import {ReactNode} from "react";
-import {twJoin} from "tailwind-merge";
+import {cn} from "cn";
 
 type Props = {
     className?: string,
@@ -9,7 +9,7 @@ type Props = {
 const PopupCard = ({children, className}: Props) => {
     return (
         <main
-            className={twJoin(
+            className={cn(
                 "w-full h-full text-sm",
                 className,
             )}

@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Peggir Pass - Local Password Manager for Developers",
   "short_name": "Peggir Pass",
-  "description": "Save test accounts per project and autofill login forms on localhost and test sites. Free and open source, for developers.",
+  "description": "The password manager for your dev environments. Autofill the right test account for every project on localhost and staging.",
   "version": "__APP_VERSION__",
   "homepage_url": "https://pass.peggir.com",
   "permissions": [

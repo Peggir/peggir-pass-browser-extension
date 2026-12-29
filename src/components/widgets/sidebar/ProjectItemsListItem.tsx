@@ -1,7 +1,7 @@
 import {Link, useParams} from "react-router";
 import {SecretItem} from "@data/items";
 import {Project} from "@data/project";
-import {twJoin} from "tailwind-merge";
+import {cn} from "cn";
 import ProjectItemAvatar from "@components/widgets/secrets/details/header/ProjectItemAvatar";
 
 type Props = {
@@ -14,7 +14,7 @@ const ProjectItemsListItem = ({project, item}: Props) => {
 
     return (
         <Link
-            className={twJoin(
+            className={cn(
                 "transition-colors p-2 w-full flex flex-row items-center justify-start gap-2 rounded-lg",
                 "not-aria-selected:hover:bg-indigo-50 not-aria-selected:dark:hover:bg-indigo-600/20 aria-selected:bg-indigo-50 aria-selected:dark:bg-indigo-600/20",
             )}

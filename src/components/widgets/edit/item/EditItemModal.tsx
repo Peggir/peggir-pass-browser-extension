@@ -1,5 +1,5 @@
 import {FormattedMessage} from "react-intl";
-import {twJoin} from "tailwind-merge";
+import {cn} from "cn";
 import {useAppData} from "@lib/useAppData";
 import type {EditItemModalProps} from "@lib/useEditor";
 import {Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle} from "@ui/dialog";
@@ -16,7 +16,7 @@ const EditItemModal = ({show, setShow, id, projectId}: EditItemModalProps) => {
             disablePointerDismissal
         >
             <DialogContent
-                className={twJoin(
+                className={cn(
                     "flex max-h-[calc(100%-2rem)] flex-col sm:max-w-lg",
                     "data-nested-dialog-open:after:absolute data-nested-dialog-open:after:inset-0 data-nested-dialog-open:after:rounded-xl data-nested-dialog-open:after:bg-black/60",
                 )}

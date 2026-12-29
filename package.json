@@ -2,7 +2,7 @@
   "name": "peggir-pass",
   "version": "1.0.0",
   "private": true,
-  "description": "Chrome extension to store test credentials locally, organize them by project, and autofill login forms. Free and open-source password manager for developers.",
+  "description": "The password manager for your dev environments. Autofill the right test account for every project on localhost and staging.",
   "author": {
     "name": "Peggir",
     "email": "contact@peggir.com",
@@ -17,15 +17,6 @@
   "bugs": {
     "url": "https://github.com/Peggir/peggir-pass/issues"
   },
-  "keywords": [
-    "chrome-extension",
-    "password-manager",
-    "developer-tools",
-    "test-credentials",
-    "autofill",
-    "open-source",
-    "local-storage"
-  ],
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -50,8 +41,6 @@
     "react-intl": "^7.1.14",
     "react-resizable-panels": "^4.28.1",
     "react-router": "^8.5.5",
-    "tailwind-merge": "^3.7.3",
-    "tw-animate-css": "^1.5.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -70,6 +59,7 @@
     "shadcn": "^4.24.1",
     "storybook": "^11.1.0",
     "tailwindcss": "^4.3.5",
+    "tw-animate-css": "^1.5.0",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.77.0",
     "vite": "^6.4.6",

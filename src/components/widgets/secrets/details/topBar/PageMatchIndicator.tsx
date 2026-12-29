@@ -1,5 +1,5 @@
 import {FormattedMessage} from "react-intl";
-import {twJoin} from "tailwind-merge";
+import {cn} from "cn";
 import type {Project} from "@data/project";
 import {matchesProject} from "@lib/detection";
 import useCurrentPage from "@lib/useCurrentPage";
@@ -29,7 +29,7 @@ const PageMatchIndicator = ({project}: Props) => {
                 }
             >
                 <span
-                    className={twJoin(
+                    className={cn(
                         "size-1.5 rounded-full",
                         isMatch ? "bg-emerald-500" : "bg-muted-foreground/40",
                     )}

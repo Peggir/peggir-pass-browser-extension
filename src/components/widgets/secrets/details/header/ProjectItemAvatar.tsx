@@ -1,7 +1,7 @@
 import {Avatar, AvatarFallback, AvatarImage} from "@ui/avatar";
 import {Project} from "@data/project";
 import {SecretItem} from "@data/items";
-import {twJoin} from "tailwind-merge";
+import {cn} from "cn";
 
 type Props = {
     size?: "sm" | "lg",
@@ -12,7 +12,7 @@ type Props = {
 const ProjectItemAvatar = ({project, item, size = "sm"}: Props) => {
     return (
         <Avatar
-            className={twJoin(
+            className={cn(
                 "rounded-lg after:rounded-lg",
                 size === "lg" ? "size-12" : "",
             )}
@@ -27,7 +27,7 @@ const ProjectItemAvatar = ({project, item, size = "sm"}: Props) => {
                 alt={item.name}
             />
             <AvatarFallback
-                className={twJoin(
+                className={cn(
                     "rounded-lg",
                     size === "sm" ? "text-xs" : "",
                 )}

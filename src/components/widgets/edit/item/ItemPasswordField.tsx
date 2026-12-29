@@ -2,7 +2,7 @@ import {useId, useState} from "react";
 import {EyeIcon, EyeOffIcon} from "lucide-react";
 import {useFormContext, useWatch} from "react-hook-form";
 import {FormattedMessage, useIntl} from "react-intl";
-import {twJoin} from "tailwind-merge";
+import {cn} from "cn";
 import {ItemFormValues, loginItemMaxLengths} from "@data/items";
 import {createPassword} from "@lib/password";
 import usePasswordOptions from "@lib/usePasswordOptions";
@@ -43,7 +43,7 @@ const ItemPasswordField = () => {
                     {...register("password")}
                     id={fieldId}
                     type={isRevealed ? "text" : "password"}
-                    className={twJoin(isRevealed && "font-mono")}
+                    className={cn(isRevealed && "font-mono")}
                     autoComplete="new-password"
                     maxLength={loginItemMaxLengths.password}
                     spellCheck={false}

@@ -2,7 +2,7 @@ import {Tooltip, TooltipContent, TooltipTrigger} from "@ui/tooltip";
 import type {ReactNode} from "react";
 import {CheckIcon, ChevronDownIcon, CopyIcon} from "lucide-react";
 import {FormattedMessage, useIntl} from "react-intl";
-import {twJoin} from "tailwind-merge";
+import {cn} from "cn";
 import useCopy from "@lib/useCopy";
 import {Button} from "@ui/button";
 import {DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger,} from "@ui/dropdown-menu";
@@ -45,7 +45,12 @@ const SecretField = ({label, value, displayValue = value, isMonospace = false, m
                             }
                         </span>
                     </span>
-                    <span className={twJoin("text-sm wrap-anywhere", isMonospace && "font-mono")}>
+                    <span
+                        className={cn(
+                            "text-sm wrap-anywhere",
+                            isMonospace && "font-mono",
+                        )}
+                    >
                         {displayValue}
                     </span>
                 </TooltipTrigger>
