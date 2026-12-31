@@ -1,6 +1,6 @@
 {
   "name": "peggir-pass",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "The password manager for your dev environments. Autofill the right test account for every project on localhost and staging.",
   "author": {
