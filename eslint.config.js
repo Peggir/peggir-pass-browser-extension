@@ -7,7 +7,12 @@ import tseslint from "typescript-eslint";
 
 export default tseslint.config(
     {
-        ignores: ["dist/**", "release/**", "node_modules/**"]
+        ignores: [
+            "dist/**",
+            "release/**",
+            "storybook-static/**",
+            "node_modules/**"
+        ]
     },
     {
         files: ["**/*.{js,jsx,ts,tsx}"],

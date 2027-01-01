@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
++### Changed
+
+- The sidebar scrolls to the open item, for example when you open it from a login form
+
 ## [1.0.0] - 2026-12-29
 
 The first release of Peggir Pass.
@@ -23,4 +27,5 @@ The first release of Peggir Pass.
 - Light and dark mode
 
 [unreleased]: https://github.com/Peggir/peggir-pass-browser-extension/compare/v1.0.0...HEAD
+
 [1.0.0]: https://github.com/Peggir/peggir-pass-browser-extension/releases/tag/v1.0.0
