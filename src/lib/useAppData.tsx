@@ -24,6 +24,8 @@ type AppDataContextValue = {
     isLoading: boolean;
     searchQuery: string;
     setSearchQuery: (searchQuery: string) => void;
+    hiddenProjectIds: string[];
+    setHiddenProjectIds: (projectIds: string[]) => void;
     updateData: (updater: AppDataUpdater) => Promise<AppData>;
 };
 
@@ -60,6 +62,7 @@ type Props = {
 export const AppDataProvider = ({children}: Props) => {
     const queryClient = useQueryClient();
     const [searchQuery, setSearchQuery] = useState("");
+    const [hiddenProjectIds, setHiddenProjectIds] = useState<string[]>([]);
     const {data, isPending: isLoading} = useQuery({
         queryKey,
         queryFn: readAppData,
@@ -79,8 +82,11 @@ export const AppDataProvider = ({children}: Props) => {
     });
     const projectsAll = useMemo(() => data?.projects ?? [], [data]);
     const projectsSortedFiltered = useMemo(
-        () => filterProjects(data?.projects ?? [], searchQuery),
-        [data, searchQuery],
+        () => filterProjects(
+            projectsAll.filter(({id}) => !hiddenProjectIds.includes(id)),
+            searchQuery,
+        ),
+        [projectsAll, hiddenProjectIds, searchQuery],
     );
     const findProject = useCallback(
         (id: string): Project | undefined => projectsAll.find((project: Project) => project.id === id),
@@ -103,6 +109,8 @@ export const AppDataProvider = ({children}: Props) => {
                 isLoading,
                 searchQuery,
                 setSearchQuery,
+                hiddenProjectIds,
+                setHiddenProjectIds,
                 updateData,
             }}
         >
