@@ -13,6 +13,7 @@ import {FieldError} from "@ui/field";
 import {InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput} from "@ui/input-group";
 import {ProjectFormValues} from "@data/project";
 import {useIntl} from "react-intl";
+import RuleSuggestionButton from "@components/widgets/edit/project/RuleSuggestionButton";
 
 type DetectionModeOption = {
     value: DetectionMode,
@@ -119,6 +120,7 @@ const DetectionRuleRow = ({index, onRemove}: Props) => {
                 />
 
                 <InputGroupAddon align="inline-end">
+                    <RuleSuggestionButton index={index}/>
                     <InputGroupButton
                         variant="destructive"
                         size="icon-xs"

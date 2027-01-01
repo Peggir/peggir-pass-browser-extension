@@ -12,6 +12,8 @@ const messages: Record<string, string> = {
     "enter-url-or-remove-rule": "Enter a part of a URL, or remove this rule",
     "detection-rules.description": "Logins are suggested when the page title or URL matches at least one rule. Upper and lower case are treated the same.",
     "remove-rule": "Remove rule",
+    "use-page-title": "Insert title of the current page",
+    "use-page-url": "Insert URL of the current page",
     "detection-rules": "Detection rules",
     "add-rule": "Add rule",
     "edit-project": "Edit project",

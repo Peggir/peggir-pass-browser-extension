@@ -10,11 +10,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Filter in the sidebar to show or hide projects
+- Button in a detection rule to fill in the title or URL of the current page
 
 ### Changed
 
 - The sidebar scrolls to the open item, for example when you open it from a login form
- 
+
+### Fixed
+
+- The scroll bar now has the right size when the sidebar list changes
+
 ## [1.0.0] - 2026-12-29
 
 The first release of Peggir Pass.
