@@ -37,6 +37,7 @@ Thumbs.db
 coverage/
 playwright-report/
 test-results/
+storybook-static/
 
 # Temporary files
 *.tmp
